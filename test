@@ -1,0 +1,21 @@
+import smtplib
+from email.message import EmailMessage
+
+email_sender = "bhorcorporation007@gmail.com"
+email_password = "Kale@1946"
+email_receiver = "rajtarate6969@gmail.com"
+
+subject = "Test Email"
+body = "This is a test email from Python."
+
+msg = EmailMessage()
+msg['From'] = email_sender
+msg['To'] = email_receiver
+msg['Subject'] = subject
+msg.set_content(body)
+
+with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+    smtp.login(email_sender, email_password)
+    smtp.send_message(msg)
+
+print("Sent!")
